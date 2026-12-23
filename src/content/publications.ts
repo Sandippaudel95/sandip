@@ -3,6 +3,19 @@ import type { Publication } from "./types";
 /* Peer-reviewed journal articles, newest first. */
 export const publications: Publication[] = [
   {
+    // Retitled between submission and acceptance: this was on the
+    // working-paper list as "Evolution of market efficiency in Nepal:
+    // sectoral insights through skewed multifractal detrended fluctuation
+    // analysis". The published title is the citable one.
+    year: 2026,
+    status: "published",
+    citation:
+      "Paudel, S., and Sapkota, P. (2026). Asymmetric multifractality and the evolution of market efficiency in Nepal: Regime-conditional evidence from NEPSE sectoral indices.",
+    outlet: "Cogent Economics & Finance, 14(1), 2761796.",
+    quartile: "Q2",
+    doi: "https://doi.org/10.1080/23322039.2026.2761796",
+  },
+  {
     // Previously tagged 2025 on the old site while cited as (2026); the DOI
     // and the citation both say 2026, so 2026 is correct.
     year: 2026,
@@ -90,13 +103,6 @@ export const publications: Publication[] = [
 
 /* Working papers and manuscripts under review. */
 export const workingPapers: Publication[] = [
-  {
-    status: "under-review",
-    statusLabel: "Under review",
-    citation:
-      "Paudel, S., and Sapkota, P. (2026). Evolution of market efficiency in Nepal: sectoral insights through skewed multifractal detrended fluctuation analysis.",
-    outlet: "Submitted to Cogent Economics and Finance.",
-  },
   {
     status: "revising",
     statusLabel: "Revising after presentation",
