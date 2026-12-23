@@ -6,10 +6,7 @@
    ========================================================================== */
 
 export type PublicationStatus =
-  | "published"
-  | "under-review"
-  | "revising"
-  | "in-progress";
+  "published" | "under-review" | "revising" | "in-progress";
 
 export interface Publication {
   /** Full citation, authors through page range. */
@@ -133,13 +130,26 @@ export interface ProfileLink {
    post genuinely needs one.
    ========================================================================== */
 
+/**
+ * A span of post text: a plain string, or a link.
+ *
+ * Paragraph text is usually just a string. It becomes a list of spans only
+ * where a sentence has to carry a link, which avoids inventing an inline
+ * markup syntax that would then need parsing at render time.
+ */
+export type Inline = string | { text: string; href: string };
+
 export type PostBlock =
-  | { type: "paragraph"; text: string }
+  | { type: "paragraph"; text: string | Inline[] }
   /** A section heading. Rendered as h2: the post title owns the h1. */
   | { type: "heading"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
   /** An aside set apart from the argument, e.g. a disclaimer. */
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  /** A worked example or extract, set off from the surrounding prose. */
+  | { type: "quote"; text: string }
+  /** Every row must have as many cells as `head`, or the table misaligns. */
+  | { type: "table"; head: string[]; rows: string[][] };
 
 /**
  * One entry in an APA 7th reference list.
@@ -152,6 +162,13 @@ export type PostBlock =
 export interface Reference {
   /** Every author, APA order: "Surname, A. A., & Surname, B. B." */
   authors: string;
+  /**
+   * Which APA form to set the entry in. Default "article".
+   *
+   * It decides what gets italicised: a journal article italicises the
+   * journal, while a book or report italicises its own title.
+   */
+  kind?: "article" | "book" | "chapter" | "web";
   /** Four-digit year, or "n.d." where the work carries none. */
   year: string;
   /** Title in sentence case. Never italicised for an article. */
@@ -164,6 +181,12 @@ export interface Reference {
   issue?: string;
   /** Page range with an en dash, or an article number as "Article 103174". */
   pages?: string;
+  /** Edition or similar, without brackets: "5th ed.". */
+  edition?: string;
+  /** For a chapter: the italicised book it sits in, set as "In ...". */
+  container?: string;
+  /** Publisher, or the site name for a web page. */
+  publisher?: string;
   /** DOI in preference to a publisher URL. Closes the entry. */
   url?: string;
 }
