@@ -7,6 +7,7 @@ import {
   Orbit,
   Code,
   ExternalLink,
+  PenLine,
 } from "lucide-react";
 import { profile, profileLinks } from "@/content/profile";
 
@@ -106,6 +107,15 @@ export function Footer() {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-3 text-muted-foreground underline-offset-4 hover:text-brand hover:underline"
+                >
+                  <PenLine className="size-4 shrink-0" aria-hidden="true" />
+                  Notes
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/book"

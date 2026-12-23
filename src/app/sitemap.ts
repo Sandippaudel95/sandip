@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/content/services";
+import { posts } from "@/content/posts";
 import { SITE_URL } from "@/lib/schema";
 
 /* Generated from the same content array the pages are, so a new service
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/", 1, "monthly"],
     ["/consulting", 0.9, "monthly"],
     ["/book", 0.9, "weekly"],
+    ["/blog", 0.8, "weekly"],
     ["/research", 0.8, "monthly"],
     ["/research/conferences", 0.6, "yearly"],
   ];
@@ -39,6 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    // A post is dated, so lastModified is the real thing here rather
+    // than the build time every other route has to settle for.
+    ...posts.map((p) => ({
+      url: canonical(`/blog/${p.slug}`),
+      lastModified: new Date(p.updated ?? p.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
     })),
   ];
 }

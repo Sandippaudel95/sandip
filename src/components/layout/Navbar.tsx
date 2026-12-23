@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Briefcase, CalendarCheck, Home, Menu } from "lucide-react";
+import { BookOpen, Briefcase, CalendarCheck, Home, Menu, PenLine } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import {
 const navItems = [
   { href: "/", label: "Home", Icon: Home },
   { href: "/research", label: "Research", Icon: BookOpen },
+  { href: "/blog", label: "Notes", Icon: PenLine },
   { href: "/consulting", label: "Services", Icon: Briefcase },
 ] as const;
 

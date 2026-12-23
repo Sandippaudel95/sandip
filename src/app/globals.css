@@ -281,6 +281,26 @@
     @apply text-brand not-italic;
   }
 
+  /* An APA 7th reference entry: hanging indent of 0.5in, as the style
+     requires, so the author surname of every entry lines up and the
+     continuation lines sit inside it. The italics are applied per part by
+     ReferenceList, not here, because APA italicises the journal and the
+     volume but not the issue or the pages. */
+  .apa-reference {
+    @apply text-base text-foreground/90;
+    line-height: 1.7rem;
+    padding-left: 2rem;
+    text-indent: -2rem;
+  }
+
+  /* Deliberately NOT the brand-coloured, non-italic treatment that
+     .prose-academic gives an em. In a reference list the italic carries
+     meaning, so it has to stay italic. */
+  .apa-reference em {
+    @apply italic;
+    color: inherit;
+  }
+
   /* A panel: the one card treatment, so surfaces are consistent. */
   .panel {
     @apply rounded-xl border bg-card;

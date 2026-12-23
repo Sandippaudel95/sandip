@@ -128,6 +128,60 @@ export function serviceSchema(s: ServicePackage) {
   };
 }
 
+export const postUrl = (slug: string) => url(`/blog/${slug}`);
+
+/**
+ * One post, as a BlogPosting.
+ *
+ * `author` points at the Person node on the home page by @id rather than
+ * repeating the name, so Google ties the post to the same academic
+ * identity that carries the ORCID and Scholar profiles.
+ */
+export function blogPostingSchema(post: {
+  slug: string;
+  title: string;
+  summary: string;
+  date: string;
+  updated?: string;
+  tags?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${postUrl(post.slug)}#post`,
+    headline: post.title,
+    description: post.summary,
+    url: postUrl(post.slug),
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: { "@id": `${SITE_URL}/#person` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+    mainEntityOfPage: postUrl(post.slug),
+    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+    inLanguage: "en",
+  };
+}
+
+/** The index itself, so the posts are discoverable as a set. */
+export function blogSchema(posts: { slug: string; title: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${url("/blog")}#blog`,
+    name: `${profile.name} — Notes`,
+    description:
+      "Notes on financial econometrics, market efficiency and research methods in Nepal.",
+    url: url("/blog"),
+    author: { "@id": `${SITE_URL}/#person` },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      "@id": `${postUrl(p.slug)}#post`,
+      headline: p.title,
+      url: postUrl(p.slug),
+    })),
+  };
+}
+
 export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

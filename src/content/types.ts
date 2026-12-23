@@ -123,3 +123,64 @@ export interface ProfileLink {
   label: string;
   href: string;
 }
+
+/* ==========================================================================
+   Blog posts
+
+   The body is a list of typed blocks rather than a markdown string, so no
+   parser ships to the browser and a malformed post is a type error rather
+   than a page that renders half a heading. Add a block type here when a
+   post genuinely needs one.
+   ========================================================================== */
+
+export type PostBlock =
+  | { type: "paragraph"; text: string }
+  /** A section heading. Rendered as h2: the post title owns the h1. */
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  /** An aside set apart from the argument, e.g. a disclaimer. */
+  | { type: "note"; text: string };
+
+/**
+ * One entry in an APA 7th reference list.
+ *
+ * Held as parts rather than one finished string because APA italicises the
+ * journal and the volume but not the issue or the pages. Assembling it at
+ * render time means every entry is punctuated identically and a new one
+ * cannot quietly adopt a different house style.
+ */
+export interface Reference {
+  /** Every author, APA order: "Surname, A. A., & Surname, B. B." */
+  authors: string;
+  /** Four-digit year, or "n.d." where the work carries none. */
+  year: string;
+  /** Title in sentence case. Never italicised for an article. */
+  title: string;
+  /** Journal or other container. Italicised. */
+  source?: string;
+  /** Volume. Italicised, per APA 7th. */
+  volume?: string;
+  /** Issue. In parentheses, never italicised. */
+  issue?: string;
+  /** Page range with an en dash, or an article number as "Article 103174". */
+  pages?: string;
+  /** DOI in preference to a publisher URL. Closes the entry. */
+  url?: string;
+}
+
+export interface Post {
+  /** URL segment. Also the React key, so it must stay unique. */
+  slug: string;
+  title: string;
+  /** One or two sentences, used on the index and in link previews. */
+  summary: string;
+  /** Publication date, "YYYY-MM-DD". Posts are listed newest first. */
+  date: string;
+  /** Set only when a post is substantively revised after publication. */
+  updated?: string;
+  /** Topic labels shown on the post. */
+  tags?: string[];
+  body: PostBlock[];
+  /** Must be entered in APA alphabetical order; it is rendered as given. */
+  references?: Reference[];
+}

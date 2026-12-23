@@ -93,6 +93,20 @@ export function formatDateKey(dateStr: string): string {
   return dayFormatter.format(new Date(Date.UTC(y, m - 1, d)));
 }
 
+const longDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "UTC",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** "23 December 2026" from a "YYYY-MM-DD" key. The weekday that
+    formatDateKey carries is useful for a session and noise on a post. */
+export function formatLongDate(dateStr: string): string {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return longDateFormatter.format(new Date(Date.UTC(y, m - 1, d)));
+}
+
 /** "10:00" to "10:00 AM". */
 export function formatTime(time: string): string {
   const [hh, mm] = time.split(":").map(Number);
