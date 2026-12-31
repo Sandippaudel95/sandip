@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, ArrowRight, BadgeCheck } from "lucide-react";
+import { ExternalLink, ArrowRight, BadgeCheck, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConferenceCard } from "./ConferenceCard";
 import { Badge } from "@/components/ui/badge";
@@ -58,6 +58,16 @@ function Citation({ item }: { item: Publication }) {
             title={`${item.quartile} journal`}
           >
             {item.quartile} journal
+          </Badge>
+        )}
+        {item.jppsStarRated && (
+          <Badge
+            variant="outline"
+            className="border-brand/30 bg-brand-soft text-xs font-semibold text-brand"
+            title="JPPS star rated journal"
+          >
+            <Star className="size-3 shrink-0" aria-hidden="true" />
+            JPPS star rated
           </Badge>
         )}
         {item.statusLabel && (

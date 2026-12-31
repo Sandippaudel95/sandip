@@ -3,6 +3,22 @@ import type { Publication } from "./types";
 /* Peer-reviewed journal articles, newest first. */
 export const publications: Publication[] = [
   {
+    // Published version of the working paper that was listed as
+    // "Long-memory and asymmetric volatility in a frontier equity market:
+    // GARCH-family evidence from NEPSE and sector indices". Retitled, with
+    // Marasini joining; the abstract confirms the same GARCH-family models
+    // over the market index and the sectoral indices.
+    year: 2026,
+    status: "published",
+    citation:
+      "Paudel, S., Neupane, P., Marasini, A., and Sapkota, P. (2026). Disentangling volatility persistence: Structural breaks, long memory, and sectoral heterogeneity in Nepal's equity market.",
+    outlet:
+      "The International Research Journal of Management Science, 11(1), 1-36.",
+    // NepJOL journal, so no Scimago quartile; JPPS is the mark it carries.
+    jppsStarRated: true,
+    doi: "https://doi.org/10.3126/irjms.v11i1.103678",
+  },
+  {
     // Retitled between submission and acceptance: this was on the
     // working-paper list as "Evolution of market efficiency in Nepal:
     // sectoral insights through skewed multifractal detrended fluctuation
@@ -120,12 +136,6 @@ export const workingPapers: Publication[] = [
     statusLabel: "In progress",
     citation:
       "Paudel, S., Sapkota, P., Gautam, A., Jnawali, G., and Bhandari, O. P. (2026). Effects of meal planning, portion control, food preservation, and leftover management on household food waste prevention: the moderating role of food types.",
-  },
-  {
-    status: "in-progress",
-    statusLabel: "In progress",
-    citation:
-      "Paudel, S., Neupane, P., and Sapkota, P. (2026). Long-memory and asymmetric volatility in a frontier equity market: GARCH-family evidence from NEPSE and sector indices.",
   },
 ];
 

@@ -22,6 +22,12 @@ export interface Publication {
    * so set it on any paper whose outlet is ranked.
    */
   quartile?: "Q1" | "Q2" | "Q3" | "Q4";
+  /**
+   * The journal carries a JPPS star rating. JPPS is the quality standard
+   * NepJOL applies to Nepalese journals, which sit outside the Scimago
+   * and JCR quartiles, so it is a separate mark rather than a quartile.
+   */
+  jppsStarRated?: boolean;
   /** Shown instead of a DOI for work not yet published. */
   statusLabel?: string;
   /** Scope or method caveats we want stated plainly alongside the title. */
